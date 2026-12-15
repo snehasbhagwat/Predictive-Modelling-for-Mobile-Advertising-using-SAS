@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-15T07:40:24.615047Z",
+  "_captured_run_id": "r_98b7d99b50704d9b9383d520a4b161eb",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Option OBS changed to 100.",
+    "NOTE: The data set WORK.ADSDATA has 90 observations and 10 variables.",
+    "NOTE: DATA statement used (Total process time):"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

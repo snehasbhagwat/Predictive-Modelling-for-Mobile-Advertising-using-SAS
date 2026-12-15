@@ -1,0 +1,89 @@
+                                                   The Jenner System              07:40 Tuesday, December 15, 2026     1
+
+Publishers
+----------
+1
+2
+3
+4
+
+                                                   The Jenner System              07:40 Tuesday, December 15, 2026     2
+
+Manufacturers
+-------------
+1
+2
+3
+4
+5
+
+                                                   The Jenner System              07:40 Tuesday, December 15, 2026     3
+
+OSVersion
+---------
+1
+2
+3
+
+                                                   The Jenner System              07:40 Tuesday, December 15, 2026     4
+
+  Height
+--------
+       5
+
+                                                   The Jenner System              07:40 Tuesday, December 15, 2026     5
+
+   Width
+--------
+       5
+
+                                                   The Jenner System              07:40 Tuesday, December 15, 2026     6
+
+                                                   The CORR Procedure
+
+                       5  Variables:  device_height device_width device_volume resolution install
+
+
+                                                   Simple Statistics
+
+                  Variable              N        Mean     Std Dev         Sum     Minimum     Maximum
+
+                  device_height        90   841.95556   279.32583       75776   480.00000  1280.00000
+                  device_width         90   496.71111   170.73070       44704   320.00000   768.00000
+                  device_volume        90     7.71111     5.02856   694.00000     0.00000    15.00000
+                  resolution           90     4.17222     2.01718   375.50000     1.54000     9.83000
+                  install              90     0.36667     0.48459    33.00000     0.00000     1.00000
+
+
+                                       Pearson Correlation Coefficients, N = 90
+                                              Prob > |r| under H0: Rho=0
+
+                                device_height  device_width  device_volume    resolution       install
+
+                 device_height        1.00000      -0.02156        0.02485       0.67029       0.00992
+                                                     0.8401         0.8161        <.0001        0.9261
+
+                 device_width        -0.02156       1.00000       -0.05902       0.69039       0.00876
+                                       0.8401                       0.5806        <.0001        0.9347
+
+                 device_volume        0.02485      -0.05902        1.00000      -0.00905       0.03474
+                                       0.8161        0.5806                       0.9325        0.7452
+
+                 resolution           0.67029       0.69039       -0.00905       1.00000       0.02594
+                                       <.0001        <.0001         0.9325                      0.8083
+
+                 install              0.00992       0.00876        0.03474       0.02594       1.00000
+                                       0.9261        0.9347         0.7452        0.8083
+
+                                                   The Jenner System              07:40 Tuesday, December 15, 2026     7
+
+                                               The SURVEYSELECT Procedure
+
+                                        Selection Method  Simple Random Sampling
+
+                                         Input Data Set         ADSDATA        
+                                         Random Number Seed     100            
+                                         Sampling Rate          0.7            
+                                         Selection Probability  0.7            
+                                         Sampling Weight        1.428571       
+                                         Output Data Set        ADSDATA_SAMPLED

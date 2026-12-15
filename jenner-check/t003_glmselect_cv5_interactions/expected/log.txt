@@ -1,0 +1,91 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /* mock stand-in for PRJ_DATA.DATA (original reads a local H: drive library) */
+4          DATA AdsData;
+5           infile datalines;
+6           input publisher_id_class $ device_make_class $ device_os_class $ device_platform_class $ wifi $ device_height device_width device_volume resolution install;
+7           datalines;
+98         ;
+99         RUN;
+
+NOTE: The data set WORK.ADSDATA has 90 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100
+101        /* Converting the device_platform_class which is a categorical variable to binary variable */
+102        /* 1 = iOS and 0 = Android */
+103        DATA AdsData;
+104         set AdsData;
+105         if (device_platform_class = 'iOS') then device_platform_class = 1;
+106         else device_platform_class = 0;
+107        RUN;
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+      105:66   106:31
+
+NOTE: There were 90 observations read from the data set WORK.ADSDATA.
+NOTE: The data set WORK.ADSDATA has 90 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+108
+109
+110        /********************* TRAIN TEST SPLITTING *******************/
+111        PROC SURVEYSELECT data=AdsData out=AdsData_sampled outall samprate=0.7 seed=100;
+112        RUN;
+NOTE: PROCEDURE SURVEYSELECT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113        DATA AdsData_training AdsData_test;
+114         set AdsData_sampled;
+115         if selected then output AdsData_training;
+116         else output AdsData_test;
+117        RUN;
+
+NOTE: There were 90 observations read from the data set WORK.ADSDATA_SAMPLED.
+NOTE: The data set WORK.ADSDATA_TRAINING has 63 observations and 11 variables.
+NOTE: The data set WORK.ADSDATA_TEST has 27 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+118
+119        /********************* MODEL BUILDING *******************/
+120        /* Creating a smaller sample of train data set */
+121        DATA trainsample;
+122         set AdsData_training;
+123         call streaminit(1);
+124         if rand('uniform') > 0.70;
+125        RUN;
+
+NOTE: There were 63 observations read from the data set WORK.ADSDATA_TRAINING.
+NOTE: The data set WORK.TRAINSAMPLE has 21 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+126
+127
+128        /* Stepwise with 5 fold cross validation */
+129        PROC GLMSELECT data=trainsample testdata=AdsData_test seed=10 plots=all;
+130         class publisher_id_class(split) device_make_class(split) device_os_class(split) device_platform_class(split) wifi(split);
+131         linear: model install = publisher_id_class|device_make_class|device_os_class|device_platform_class|wifi|device_height|device_width|device_volume|resolution @2
+132          /selection=stepwise(select=cv) stats=all showpvalues hierarchy=single cvmethod=random(5);
+133         performance buildsscp=incremental;
+134        RUN;
+NOTE: PROCEDURE GLMSELECT used (Total process time):
+      real time           0.34 seconds
+      cpu time            0.32 seconds
+      
+
+135
+136

@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_logistic_class_ref",
+  "source_file": "SnehaSBhagwat_Project.sas",
+  "source_blob_sha": "b0d1711b6594f3996216d1185364462156d0a4df",
+  "source_commit": "0af60cef516d128a7670cdfb03aabedf8f04f2cd",
+  "notes": "Statements copied unchanged from the project script; the H: drive libname read is replaced by a 90-row inline mock of PRJ_DATA.DATA."
+}

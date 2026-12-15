@@ -1,0 +1,122 @@
+                                                   The Jenner System              07:40 Tuesday, December 15, 2026     1
+
+                                               The SURVEYSELECT Procedure
+
+                                        Selection Method  Simple Random Sampling
+
+                                         Input Data Set         ADSDATA        
+                                         Random Number Seed     100            
+                                         Sampling Rate          0.7            
+                                         Selection Probability  0.7            
+                                         Sampling Weight        1.428571       
+                                         Output Data Set        ADSDATA_SAMPLED
+
+                                                   The Jenner System              07:40 Tuesday, December 15, 2026     2
+
+                                                The GLMSELECT Procedure
+
+
+                                                   Model Information              
+
+                                      Data Set                   WORK.TRAINSAMPLE 
+                                      Test Data Set              WORK.ADSDATA_TEST
+                                      Dependent Variable         install          
+                                      Selection Method           Stepwise         
+                                      Select Criterion           Cross Validation 
+                                      Stop Criterion             Cross Validation 
+                                      Effect Hierarchy Enforced  Single           
+                                      Random Number Seed         10               
+
+                                         Observation Profile for Analysis Data       
+
+                                   Number of Observations Read                     21
+                                   Number of Observations Used                     21
+                                   Number of Observations Used for Training        21
+
+                                           Observation Profile for Test Data  
+
+                                         Number of Observations Read        27
+                                         Number of Observations Used        27
+
+                                             Cross Validation Information   
+
+                                                              Item     Value
+                                           -----------------------  --------
+                                           Cross Validation Method    Random
+                                                   Number of Folds         5
+
+                                                Class Level Information                   
+
+                              Class                    Levels            Values           
+                              ---------------------  --------  --------  -----------------
+                              publisher_id_class            4     *      1 2 3 4          
+                              device_make_class             5     *      1 2 3 4 5        
+                              device_os_class               3     *      1 2 3            
+                              device_platform_class         2     *             0        1
+                              wifi                          2     *      0 1              
+
+                                             * Associated Parameters Split
+
+                                                       Dimensions               
+
+                                        Number of Effects                     46
+                                        Number of Effects after Splits       190
+                                        Number of Parameters                 190
+
+                                                                                                       Stepwise Selection Summary                                                                                                       
+
+    Step  Effect Entered          Effect Removed  Number Effects In  Number Parms In  Model R-Square  Adjusted R-Square        AIC       AICC       BIC        CP        SBC     PRESS  CV PRESS       ASE  Test ASE   F Value    Pr > F
+--------  ----------------------  --------------  -----------------  ---------------  --------------  -----------------  ---------  ---------  --------  --------  ---------  --------  --------  --------  --------  --------  --------
+       0  Intercept                                               1                1          0.0000             0.0000    -6.5856    -5.9190                       -28.5411    5.1450    6.2276    0.2222    0.2346      0.00    1.0000
+       1  device_make_class_4                                     2                2          0.4500             0.4211   -17.1402  -15.7284*                       -38.0512    3.1898    3.4341    0.1222    0.2877     15.55    0.0009
+       2  device_width                                            3                3          0.5224             0.4693   -18.1031   -15.6031                       -37.9695    3.0948    2.9427    0.1061    0.3682      2.73    0.1160
+       3  publisher_id_class_3                                    4                4          0.5926            0.5208*  -19.4451*   -15.4451                      -38.2670*   2.8208*    2.6171    0.0905    0.3396      2.93    0.1050
+       4  DEVICE_PLATFORM_CLAS 0                                  5                5          0.6144             0.5181   -18.6004   -12.6004                       -36.3778    2.8465   2.5697*    0.0857    0.3389      0.90    0.3556
+
+                                              * Optimal Value of Criterion
+
+                            Selection stopped at a local minimum of the CV PRESS criterion.
+
+                                                     Stop Details                                    
+
+                  Candidate For  Effect                Candidate CV PRESS            Compare CV PRESS
+                  -------------  --------------------  ------------------  --------  ----------------
+                  Entry          device_platform_clas              2.5697     >                2.5697
+                  Removal        device_platform_clas              2.6171     >                2.5697
+
+                                                    Selected Model                                        
+
+             The selected model is the model at the last step (Step 4).                                   
+             Effects: Intercept publisher_id_class_3 device_make_class_4 device_platform_clas device_width
+
+                                                  Analysis of Variance                           
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   4         2.86743      0.71686      6.37    0.0029
+                       Error                  16         1.79924      0.11245                    
+                       Corrected Total        20         4.66667                                 
+
+                                               Root MSE          0.33534
+                                               Dependent Mean    0.33333
+                                               R-Square           0.6144
+                                               Adj R-Sq           0.5181
+                                               AIC             -18.60037
+                                               AICC            -12.60037
+                                               PRESS             2.84651
+                                               SBC             -36.37776
+                                               CV PRESS          2.56970
+                                               ASE (Train)       0.08568
+                                               ASE (Test)        0.33889
+
+                                                  Parameter Estimates                             
+
+                     Parameter                   DF   Estimate  Standard Error   t Value  Pr > |t|
+                     --------------------  --------  ---------  --------------  --------  --------
+                     Intercept                    1   0.574428        0.238824      2.41    0.0286
+                     publisher_id_class_3         1  -0.243997        0.154143     -1.58    0.1330
+                     device_make_class_4          1   0.830353        0.184422      4.50    0.0004
+                     device_platform_clas         1  -0.150222        0.157920     -0.95    0.3556
+                     device_width                 1  -0.000710        0.000545     -1.30    0.2110
+
+
